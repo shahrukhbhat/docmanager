@@ -1,0 +1,82 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_DMS_PROCESS_SRV:v1",
+    "type": "edmx"
+  },
+  "serverInfo": {
+    "name": "sap.mcp/api_dms_process_srv",
+    "title": "api_dms_process_srv",
+    "version": "1.0.0",
+    "description": "MCP server for the api_dms_process_srv service."
+  },
+  "tools": [
+    {
+      "name": "get_metadata_api_dms_process_srv",
+      "title": "get_metadata_api_dms_process_srv",
+      "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+      "odataType": {
+        "metadataRequest": {}
+      }
+    },
+    {
+      "name": "batch_for_api_dms_process_srv",
+      "title": "batch_for_api_dms_process_srv",
+      "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+      "odataType": {
+        "batchRequest": {}
+      }
+    },
+    {
+      "name": "list_a_documentinforecord_for_api_dms_process_srv",
+      "title": "list_A_DocumentInfoRecord_for_api_dms_process_srv",
+      "description": "Retrieve a list of entities from the A_DocumentInfoRecord collection in the api_dms_process_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_dms_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_DocumentInfoRecord",
+          "crudOperation": "read",
+          "parameters": [
+            {"name": "filter"},
+            {"name": "select"},
+            {"name": "orderby"},
+            {"name": "top"},
+            {"name": "skip"},
+            {"name": "expand"},
+            {"name": "inlinecount"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "get_a_documentinforecord_for_api_dms_process_srv",
+      "title": "get_A_DocumentInfoRecord_for_api_dms_process_srv",
+      "description": "Retrieve a single entity by its key from the A_DocumentInfoRecord collection in the api_dms_process_srv service.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_DocumentInfoRecord",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {"name": "DocumentInfoRecord", "newParameterName": "documentinforecord"},
+            {"name": "DocumentType", "newParameterName": "documenttype"},
+            {"name": "DocumentVersion", "newParameterName": "documentversion"},
+            {"name": "DocumentPart", "newParameterName": "documentpart"},
+            {"name": "select"},
+            {"name": "expand"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "count_a_documentinforecord_for_api_dms_process_srv",
+      "title": "count_A_DocumentInfoRecord_for_api_dms_process_srv",
+      "description": "Get the total count of entities in the A_DocumentInfoRecord collection.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_DocumentInfoRecord",
+          "crudOperation": "count",
+          "parameters": [{"name": "filter"}]
+        }
+      }
+    }
+  ]
+}

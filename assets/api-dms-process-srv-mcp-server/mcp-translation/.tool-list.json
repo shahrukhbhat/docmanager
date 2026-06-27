@@ -1,0 +1,7 @@
+[
+  {"name": "get_metadata_api_dms_process_srv"},
+  {"name": "batch_for_api_dms_process_srv"},
+  {"name": "list_a_documentinforecord_for_api_dms_process_srv"},
+  {"name": "get_a_documentinforecord_for_api_dms_process_srv"},
+  {"name": "count_a_documentinforecord_for_api_dms_process_srv"}
+]

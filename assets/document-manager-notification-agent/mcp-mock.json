@@ -1,0 +1,173 @@
+{
+  "servers": {
+    "api-dms-process-srv": {
+      "mcp_server_name": "sap.mcp/api_dms_process_srv",
+      "description": "MCP server for the api_dms_process_srv service — Document Info Record",
+      "tools": {
+        "list_a_documentinforecord_for_api_dms_process_srv": {
+          "description": "Retrieve a list of entities from the A_DocumentInfoRecord collection in the api_dms_process_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression (e.g. CreationDate gt datetime'2024-01-01T00:00:00')"
+              },
+              "select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              },
+              "orderby": {
+                "type": "string",
+                "description": "OData $orderby expression"
+              },
+              "top": {
+                "type": "string",
+                "description": "Maximum number of records to return (use 100)"
+              },
+              "skip": {
+                "type": "string",
+                "description": "Number of records to skip for pagination"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Navigation properties to expand"
+              },
+              "inlinecount": {
+                "type": "string",
+                "description": "Include total record count in response"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "d": {
+              "results": [
+                {
+                  "DocumentInfoRecord": "000000000001",
+                  "DocumentType": "DRW",
+                  "DocumentVersion": "00",
+                  "DocumentPart": "000",
+                  "DocumentDescription": "Technical Drawing for Pump Assembly",
+                  "DocumentStatus": "WR",
+                  "AuthorizationGroup": "",
+                  "DocumentChangeNumber": "",
+                  "ValidFromDate": "/Date(1700000000000)/",
+                  "DeletionIndicator": false,
+                  "CreatedByUser": "JSMITH",
+                  "CreationDate": "/Date(1750000000000)/",
+                  "LastChangedByUser": "JSMITH",
+                  "LastChangeDate": "/Date(1750000000000)/"
+                },
+                {
+                  "DocumentInfoRecord": "000000000002",
+                  "DocumentType": "SPE",
+                  "DocumentVersion": "00",
+                  "DocumentPart": "000",
+                  "DocumentDescription": "Quality Specification for Component X",
+                  "DocumentStatus": "FR",
+                  "AuthorizationGroup": "",
+                  "DocumentChangeNumber": "",
+                  "ValidFromDate": "/Date(1700000000000)/",
+                  "DeletionIndicator": false,
+                  "CreatedByUser": "ADOE",
+                  "CreationDate": "/Date(1750100000000)/",
+                  "LastChangedByUser": "ADOE",
+                  "LastChangeDate": "/Date(1750100000000)/"
+                }
+              ]
+            }
+          }
+        },
+        "get_a_documentinforecord_for_api_dms_process_srv": {
+          "description": "Retrieve a single entity by its key from the A_DocumentInfoRecord collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "documentinforecord": {
+                "type": "string",
+                "description": "Document number (25 chars)"
+              },
+              "documenttype": {
+                "type": "string",
+                "description": "Document type (3 chars)"
+              },
+              "documentversion": {
+                "type": "string",
+                "description": "Document version (2 chars)"
+              },
+              "documentpart": {
+                "type": "string",
+                "description": "Document part (3 chars)"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Navigation properties to expand"
+              }
+            },
+            "required": ["documentinforecord", "documenttype", "documentversion", "documentpart"]
+          },
+          "mock_response": {
+            "d": {
+              "DocumentInfoRecord": "000000000001",
+              "DocumentType": "DRW",
+              "DocumentVersion": "00",
+              "DocumentPart": "000",
+              "DocumentDescription": "Technical Drawing for Pump Assembly",
+              "DocumentStatus": "WR",
+              "AuthorizationGroup": "",
+              "DocumentChangeNumber": "",
+              "ValidFromDate": "/Date(1700000000000)/",
+              "DeletionIndicator": false,
+              "CreatedByUser": "JSMITH",
+              "CreationDate": "/Date(1750000000000)/",
+              "LastChangedByUser": "JSMITH",
+              "LastChangeDate": "/Date(1750000000000)/"
+            }
+          }
+        },
+        "count_a_documentinforecord_for_api_dms_process_srv": {
+          "description": "Get the total count of entities in the A_DocumentInfoRecord collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "d": {
+              "__count": "2"
+            }
+          }
+        },
+        "get_metadata_api_dms_process_srv": {
+          "description": "Get metadata of the OData service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": "<edmx:Edmx Version=\"1.0\"><edmx:DataServices><Schema Namespace=\"API_DMS_PROCESS_SRV\"></Schema></edmx:DataServices></edmx:Edmx>"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "document-manager-notification-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 1,
+    "total_tools": 4,
+    "generated_from": ["translation.json"],
+    "generation_date": "2026-06-26"
+  }
+}

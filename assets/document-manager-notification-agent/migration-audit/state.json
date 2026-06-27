@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "agent_dir": "assets/document-manager-notification-agent",
+  "state": {
+    "selected_systems": [
+      {
+        "candidate_id": "s4hana_pc",
+        "destination_name": "S4HANA",
+        "proxy_type": "Internet",
+        "response_envelope": "odata_v2",
+        "csrf_required": true,
+        "service_root": "/sap/opu/odata/sap/API_DMS_PROCESS_SRV",
+        "entity_sets": [
+          "A_DocumentInfoRecord"
+        ]
+      }
+    ],
+    "aicore_destination_name": "aicore",
+    "llm_model_name": "gpt-4o",
+    "runtime_mode": "dual-mode",
+    "client_strategy": "per-system",
+    "file_disposition": {
+      "app/s4hana_client.py": "created",
+      "app/aicore.py": "created",
+      "app/agent.py": "edited",
+      "app/agent_executor.py": "edited",
+      "app/main.py": "edited",
+      "app/tools/fetch_new_documents.py": "edited",
+      "requirements.txt": "edited",
+      "requirements-joule.txt": "created",
+      "manifest.yml": "created",
+      "Procfile": "created",
+      "runtime.txt": "created",
+      ".cfignore": "created",
+      ".coveragerc": "edited",
+      "assets/document-manager-notification-agent/asset.yaml": "kept-cfignored",
+      "solution.yaml": "kept-cfignored",
+      "app/mcp_tools.py": "kept-gated",
+      "assets/api-dms-process-srv-mcp-server/": "kept-cfignored",
+      "mcp-mock.json": "kept-cfignored",
+      "tests/test_fetch_new_documents.py": "edited",
+      "tests/test_integration.py": "edited",
+      "tests/test_s4hana_client.py": "created",
+      "conftest.py": "edited"
+    },
+    "deployment": {
+      "status": "runbook_ready",
+      "runbook": "migration-audit/cf-deploy-runbook.md",
+      "note": "User must run cf push from local machine; all artefacts are ready"
+    }
+  },
+  "audit_trail": [
+    {
+      "ts": "2026-06-27T01:25:38Z",
+      "phase": "0.1",
+      "kind": "autonomous_decision",
+      "value": "agent_dir = assets/document-manager-notification-agent (single candidate)"
+    },
+    {
+      "ts": "2026-06-27T01:26:00Z",
+      "phase": "2.2",
+      "kind": "user_answer",
+      "value": "selected systems: s4hana_pc (S4HANA, Public Cloud); aicore=aicore; model=gpt-4o"
+    },
+    {
+      "ts": "2026-06-27T01:26:01Z",
+      "phase": "2.3",
+      "kind": "autonomous_decision",
+      "value": "client_strategy = per-system (single system)"
+    },
+    {
+      "ts": "2026-06-27T01:26:02Z",
+      "phase": "3.5",
+      "kind": "autonomous_decision",
+      "value": "runtime_mode = dual-mode (default)"
+    },
+    {
+      "ts": "2026-06-27T01:26:03Z",
+      "phase": "3.5",
+      "kind": "file_op",
+      "value": "mcp artefacts: gated \u2014 1 lazy import; kept-cfignored: asset.yaml, solution.yaml, mcp-server folder, mcp-mock.json"
+    },
+    {
+      "ts": "2026-06-27T01:45:00Z",
+      "phase": "4.4",
+      "kind": "file_op",
+      "value": "requirements: split=true; sap-ai-sdk-gen=6.6.0; gunicorn=~22.0; uvicorn[standard]=~0.30"
+    },
+    {
+      "ts": "2026-06-27T01:50:00Z",
+      "phase": "4.7",
+      "kind": "file_op",
+      "value": "joule artefacts: kept (dual-mode); asset.yaml=kept-cfignored; solution.yaml=kept-cfignored"
+    },
+    {
+      "ts": "2026-06-27T02:07:56Z",
+      "phase": "5.5",
+      "kind": "autonomous_decision",
+      "value": "tests passed: 43 | 59% coverage"
+    },
+    {
+      "ts": "2026-06-27T02:13:13Z",
+      "phase": "6.0",
+      "kind": "autonomous_decision",
+      "value": "CF CLI unavailable in sandbox (no HTTPS egress); cf-deploy-runbook.md written for user to execute locally"
+    },
+    {
+      "ts": "2026-06-27T03:00:00Z",
+      "phase": "6.0",
+      "kind": "autonomous_decision",
+      "value": "Final pre-deploy verification: 43 tests passed | 59% coverage | all 15 artefacts present | state.json schema_version=2 | runbook_ready — awaiting user cf push"
+    }
+  ]
+}

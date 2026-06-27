@@ -1,0 +1,11 @@
+[
+  {"name": "get_metadata_api_dms_process_srv", "title": "get_metadata_api_dms_process_srv"},
+  {"name": "batch_for_api_dms_process_srv", "title": "batch_for_api_dms_process_srv"},
+  {"name": "list_a_documentinforecord_for_api_dms_process_srv", "title": "list_A_DocumentInfoRecord_for_api_dms_process_srv"},
+  {"name": "create_a_documentinforecord_for_api_dms_process_srv", "title": "create_A_DocumentInfoRecord_for_api_dms_process_srv"},
+  {"name": "update_a_documentinforecord_for_api_dms_process_srv", "title": "update_A_DocumentInfoRecord_for_api_dms_process_srv"},
+  {"name": "delete_a_documentinforecord_for_api_dms_process_srv", "title": "delete_A_DocumentInfoRecord_for_api_dms_process_srv"},
+  {"name": "get_a_documentinforecord_for_api_dms_process_srv", "title": "get_A_DocumentInfoRecord_for_api_dms_process_srv"},
+  {"name": "count_a_documentinforecord_for_api_dms_process_srv", "title": "count_A_DocumentInfoRecord_for_api_dms_process_srv"},
+  {"name": "function_setdocumentstatus_for_api_dms_process_srv", "title": "function_SetDocumentStatus_for_api_dms_process_srv"}
+]

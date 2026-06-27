@@ -1,0 +1,11 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: doc-manager-notify-118f0
+  version: 1.0.0
+  description: Document Manager Email Notification Agent — monitors S/4HANA for new documents and sends email summaries
+
+assets:
+  - ref: ./assets/document-manager-notification-agent/asset.yaml
+  - ref: ./assets/api-dms-process-srv-mcp-server/asset.yaml

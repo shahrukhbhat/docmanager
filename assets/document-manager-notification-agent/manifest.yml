@@ -1,0 +1,23 @@
+---
+# CF manifest for document-manager-notification-agent
+# The default route is assigned automatically as:
+#   document-manager-notification-agent.<default-shared-domain>
+# Override `routes:` only if you need a custom hostname.
+applications:
+  - name: document-manager-notification-agent
+    memory: 512M
+    disk_quota: 1G
+    instances: 1
+    buildpacks:
+      - python_buildpack
+    command: gunicorn --worker-class uvicorn.workers.UvicornWorker --workers 2 --bind 0.0.0.0:${PORT} --chdir app main:application
+    timeout: 180
+    health-check-type: http
+    health-check-http-endpoint: /.well-known/agent.json
+    services:
+      - proj-vector-destination-service
+    env:
+      S4HANA_DESTINATION_NAME: S4HANA
+      AICORE_DESTINATION_NAME: aicore
+      DESTINATION_NAME: S4HANA
+      LOG_LEVEL: INFO

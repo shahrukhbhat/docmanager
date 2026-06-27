@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+  <edmx:DataServices m:DataServiceVersion="2.0" m:MaxDataServiceVersion="3.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+    <Schema Namespace="API_DMS_PROCESS_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+      <EntityType Name="A_DocumentInfoRecordType">
+        <Key>
+          <PropertyRef Name="DocumentInfoRecord"/>
+          <PropertyRef Name="DocumentType"/>
+          <PropertyRef Name="DocumentVersion"/>
+          <PropertyRef Name="DocumentPart"/>
+        </Key>
+        <Property Name="DocumentInfoRecord" Type="Edm.String" Nullable="false" MaxLength="25" sap:label="Document" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="DocumentType" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Document Type" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="DocumentVersion" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Document Version" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="DocumentPart" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Document Part" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="DocumentDescription" Type="Edm.String" Nullable="true" MaxLength="40" sap:label="Description" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="DocumentStatus" Type="Edm.String" Nullable="true" MaxLength="2" sap:label="Status" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="AuthorizationGroup" Type="Edm.String" Nullable="true" MaxLength="4" sap:label="Authorization Group"/>
+        <Property Name="DocumentChangeNumber" Type="Edm.String" Nullable="true" MaxLength="12" sap:label="Change Number"/>
+        <Property Name="ValidFromDate" Type="Edm.DateTime" Nullable="true" sap:label="Valid From"/>
+        <Property Name="DeletionIndicator" Type="Edm.Boolean" Nullable="true" sap:label="Deletion Indicator"/>
+        <Property Name="CreatedByUser" Type="Edm.String" Nullable="true" MaxLength="12" sap:label="Created By" sap:creatable="false" sap:updatable="false" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="CreationDate" Type="Edm.DateTime" Nullable="true" sap:label="Creation Date" sap:creatable="false" sap:updatable="false" sap:sortable="true" sap:filterable="true"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" Nullable="true" MaxLength="12" sap:label="Changed By"/>
+        <Property Name="LastChangeDate" Type="Edm.DateTime" Nullable="true" sap:label="Changed On"/>
+      </EntityType>
+      <EntityContainer Name="API_DMS_PROCESS_SRV_Entities" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="A_DocumentInfoRecord" EntityType="API_DMS_PROCESS_SRV.A_DocumentInfoRecordType"
+          sap:addressable="true" sap:content-version="1" sap:label="Document Info Record"/>
+        <FunctionImport Name="SetDocumentStatus" ReturnType="API_DMS_PROCESS_SRV.A_DocumentInfoRecordType" m:HttpMethod="POST" sap:action-for="API_DMS_PROCESS_SRV.A_DocumentInfoRecordType">
+          <Parameter Name="DocumentInfoRecord" Type="Edm.String" Mode="In" MaxLength="25"/>
+          <Parameter Name="DocumentType" Type="Edm.String" Mode="In" MaxLength="3"/>
+          <Parameter Name="DocumentVersion" Type="Edm.String" Mode="In" MaxLength="2"/>
+          <Parameter Name="DocumentPart" Type="Edm.String" Mode="In" MaxLength="3"/>
+          <Parameter Name="DocumentStatus" Type="Edm.String" Mode="In" MaxLength="2"/>
+        </FunctionImport>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

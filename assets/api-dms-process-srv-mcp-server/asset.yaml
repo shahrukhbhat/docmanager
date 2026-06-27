@@ -1,0 +1,10 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: api-dms-process-srv-mcp-server
+  ordId: customer.mcpbuilder.s4:apiResource:doc-manager-notify-118f0_api-dms-process-srv-mcp-server:v1
+  version: "1.0.0"
+  translation: mcp-translation/translation.json
+
+type: mcp-server
