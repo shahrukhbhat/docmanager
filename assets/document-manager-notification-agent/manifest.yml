@@ -17,7 +17,8 @@ applications:
     services:
       - proj-vector-destination-service
     env:
-      S4HANA_DESTINATION_NAME: S4HANA
+      S4HANA_DESTINATION_NAME: S4HANAJS
       AICORE_DESTINATION_NAME: aicore
-      DESTINATION_NAME: S4HANA
+      DESTINATION_NAME: S4HANAJS
       LOG_LEVEL: INFO
+      POLL_INTERVAL_SECONDS: "60"

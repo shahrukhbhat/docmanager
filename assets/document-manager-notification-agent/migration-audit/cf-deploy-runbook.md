@@ -5,7 +5,7 @@
 
 ## Prerequisites
 - CF CLI v8 installed locally (`cf --version`)
-- BTP destination `S4HANA` configured to point at your B7A system
+- BTP destination `S4HANAJS` configured to point at your B7A system
 - BTP destination `aicore` configured for AI Core
 - Service instance `proj-vector-destination-service` (destination service) exists or will be created
 - Email env vars ready (SMTP credentials)
@@ -78,7 +78,7 @@ This reads `manifest.yml` which:
 - Allocates 512 MB RAM, 1 GB disk
 - Uses `python_buildpack`
 - Binds `proj-vector-destination-service`
-- Sets base env vars: `S4HANA_DESTINATION_NAME=S4HANA`, `AICORE_DESTINATION_NAME=aicore`, `LOG_LEVEL=INFO`
+- Sets base env vars: `S4HANA_DESTINATION_NAME=S4HANAJS`, `AICORE_DESTINATION_NAME=aicore`, `LOG_LEVEL=INFO`
 
 > ⚠️ The push may take 3–5 minutes (buildpack downloads Python 3.12, installs packages).
 
@@ -113,7 +113,7 @@ cf set-env $APP DEDUP_STORE_PATH "/home/vcap/data/dedup_store.json"
 cf restart $APP
 ```
 
-> **Note:** BTP Destination credentials (S4HANA, aicore) are NOT set as env vars — they come from the `proj-vector-destination-service` binding in `VCAP_SERVICES` automatically.
+> **Note:** BTP Destination credentials (S4HANAJS, aicore) are NOT set as env vars — they come from the `proj-vector-destination-service` binding in `VCAP_SERVICES` automatically.
 
 ---
 

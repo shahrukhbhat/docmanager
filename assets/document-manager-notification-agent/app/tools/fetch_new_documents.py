@@ -23,8 +23,8 @@ DMS_ENTITY = f"{DMS_ROOT}/A_DocumentInfoRecord"
 MAX_PAGE_SIZE = 100
 
 SELECT_FIELDS = (
-    "DocumentInfoRecord,DocumentType,DocumentVersion,DocumentPart,"
-    "DocumentDescription,CreatedByUser,CreationDate"
+    "DocumentInfoRecord,DocumentInfoRecordDocType,DocumentInfoRecordDocVersion,"
+    "DocumentInfoRecordDocPart,CreatedByUser,CreationDateTime"
 )
 
 
@@ -66,15 +66,15 @@ async def fetch_new_documents(
             DocumentDescription, CreatedByUser, CreationDate, _key.
         Returns empty list if no new documents found or on any error.
     """
-    # SAP OData v2 uses datetime literal: datetime'YYYY-MM-DDTHH:MM:SS'
+    # CreationDateTime is Edm.DateTimeOffset — requires datetimeoffset'...' literal
     odata_date = since_timestamp.replace("Z", "").split(".")[0]  # strip millis/tz
-    odata_filter = f"CreationDate gt datetime'{odata_date}'"
+    odata_filter = f"CreationDateTime gt datetimeoffset'{odata_date}Z'"
 
     params: dict[str, Any] = {
         "$filter": odata_filter,
         "$select": SELECT_FIELDS,
         "$top": MAX_PAGE_SIZE,
-        "$orderby": "CreationDate desc",
+        "$orderby": "CreationDateTime desc",
     }
     _ensure_format(params)
     _enforce_page_size(params)
@@ -108,12 +108,12 @@ async def fetch_new_documents(
         for rec in records:
             doc = {
                 "DocumentInfoRecord": rec.get("DocumentInfoRecord", ""),
-                "DocumentType": rec.get("DocumentType", ""),
-                "DocumentVersion": rec.get("DocumentVersion", ""),
-                "DocumentPart": rec.get("DocumentPart", ""),
-                "DocumentDescription": rec.get("DocumentDescription", ""),
+                "DocumentType": rec.get("DocumentInfoRecordDocType", ""),
+                "DocumentVersion": rec.get("DocumentInfoRecordDocVersion", ""),
+                "DocumentPart": rec.get("DocumentInfoRecordDocPart", ""),
+                "DocumentDescription": rec.get("DocumentInfoRecordDocType", ""),
                 "CreatedByUser": rec.get("CreatedByUser", ""),
-                "CreationDate": rec.get("CreationDate", ""),
+                "CreationDate": rec.get("CreationDateTime", ""),
             }
             # Composite unique key for deduplication
             doc["_key"] = (

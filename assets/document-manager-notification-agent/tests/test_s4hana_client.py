@@ -244,7 +244,7 @@ async def test_lazy_destination_resolution_called_once(add_agent_to_path):
     mock_http.__aenter__ = AsyncMock(return_value=mock_http)
     mock_http.__aexit__ = AsyncMock(return_value=False)
 
-    client = S4Client(destination=None, destination_name="S4HANA", resolver=StubResolver())
+    client = S4Client(destination=None, destination_name="S4HANAJS", resolver=StubResolver())
 
     import s4hana_client
     with patch.object(s4hana_client.httpx, "AsyncClient", return_value=mock_http):

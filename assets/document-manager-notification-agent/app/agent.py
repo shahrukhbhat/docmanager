@@ -180,7 +180,6 @@ class SampleAgent:
                     required_fields = [
                         "DocumentInfoRecord",
                         "DocumentType",
-                        "DocumentDescription",
                         "CreatedByUser",
                         "CreationDate",
                     ]

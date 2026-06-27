@@ -23,7 +23,7 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_DESTINATION_NAME = os.environ.get("S4HANA_DESTINATION_NAME", "S4HANA")
+DEFAULT_DESTINATION_NAME = os.environ.get("S4HANA_DESTINATION_NAME", "S4HANAJS")
 DEFAULT_TIMEOUT_SECONDS = float(os.environ.get("S4HANA_TIMEOUT_SECONDS", "20.0"))
 TOKEN_TTL = float(os.environ.get("DESTINATION_TOKEN_TTL", "600"))
 DEST_CACHE_TTL = float(os.environ.get("DESTINATION_CACHE_TTL", "300"))

@@ -7,22 +7,56 @@ if os.environ.get("JOULE_RUNTIME"):
     set_aicore_config()
     auto_instrument()
 
+import asyncio
 import logging
+from contextlib import asynccontextmanager
 
 import uvicorn
 from a2a.server.apps import A2AStarletteApplication
 from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
 from a2a.types import AgentCapabilities, AgentCard, AgentSkill
+from starlette.applications import Starlette
 
 from agent_executor import AgentExecutor
 from opentelemetry.instrumentation.starlette import StarletteInstrumentor
+from poller import run_poll_loop
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "5000"))
+
+
+_poller_agent = None
+
+
+def _get_poller_agent():
+    from agent import SampleAgent
+    global _poller_agent
+    if _poller_agent is None:
+        _poller_agent = SampleAgent()
+    return _poller_agent
+
+
+async def _run_agent(since: str) -> list:
+    """Adapter that calls the agent's core business logic for the poller."""
+    return await _get_poller_agent()._run_agent(since)
+
+
+@asynccontextmanager
+async def lifespan(app: Starlette):
+    task = asyncio.create_task(run_poll_loop(_run_agent))
+    logger.info("MILESTONE: polling loop started")
+    try:
+        yield
+    finally:
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
 
 
 def build_app():
@@ -61,6 +95,7 @@ def build_app():
         ),
     )
     app = server.build()
+    app.router.lifespan_context = lifespan
     StarletteInstrumentor().instrument_app(app)
     return app
 

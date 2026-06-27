@@ -5,7 +5,7 @@ _For full detail, read `state.json`._
 - Agent: `assets/document-manager-notification-agent`
 - Last code run: 2026-06-27-020756
 - Runtime mode: dual-mode (CF + Joule coexistence)
-- Systems: s4hana_pc (destination: S4HANA)
+- Systems: s4hana_pc (destination: S4HANAJS)
 - AI Core destination: aicore
 - LLM model: gpt-4o
 - Client strategy: per-system (`app/s4hana_client.py`)
