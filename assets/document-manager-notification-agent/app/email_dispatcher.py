@@ -64,10 +64,11 @@ def send_document_notification(doc: dict) -> None:
     subject = f"New Document Created: {doc_title} ({doc_type})"
     body = (
         f"A new document has been created in S/4HANA Document Manager.\n\n"
-        f"Title:         {doc_title}\n"
-        f"Document Type: {doc_type}\n"
-        f"Created By:    {creator}\n"
-        f"Creation Date: {creation_date}\n"
+        f"Document Number: {doc_number}\n"
+        f"Title:           {doc_title}\n"
+        f"Document Type:   {doc_type}\n"
+        f"Created By:      {creator}\n"
+        f"Creation Date:   {creation_date}\n"
     )
 
     msg = EmailMessage()
